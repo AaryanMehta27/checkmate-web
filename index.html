@@ -2,38 +2,144 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- viewport-fit=cover lets the app paint under the notch and home indicator,
-     which is what makes an installed web app stop looking like a web page. -->
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<title>Checkmate</title>
-<meta name="description" content="Split the bill. Crown the king.">
-<meta name="theme-color" content="#0A0A0C">
-<meta name="color-scheme" content="dark">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="favicon.ico">
-<link rel="apple-touch-icon" href="icon.png">
-<!-- iOS ignores the manifest; these are the equivalent. -->
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Checkmate">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<style>
-  html, body { height: 100%; }
-  body {
-    overflow: hidden;
-    margin: 0;
-    background: #0A0A0C;
-    -webkit-font-smoothing: antialiased;
-    /* Stops the page rubber-banding behind the app on iOS. */
-    overscroll-behavior: none;
-  }
-  /* 100dvh, not 100%, so the layout survives mobile browser chrome collapsing
-     on scroll — otherwise a pinned footer drifts off the bottom. */
-  #root { display: flex; flex: 1; height: 100dvh; }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Checkmate: split the bill, crown the king</title>
+<meta name="description" content="A bill-splitting app where everyone at dinner is a chess piece. Try the whole thing here, and see how it was made.">
+<meta name="theme-color" content="#114637">
+<meta property="og:title" content="Checkmate: split the bill, crown the king">
+<meta property="og:description" content="A bill-splitting app where everyone at dinner is a chess piece. Try it, and see how it was made.">
+<meta property="og:image" content="https://aaryanmehta27.github.io/checkmate-web/img/share.jpg">
+<meta property="og:url" content="https://aaryanmehta27.github.io/checkmate-web/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="app/icon.png">
+<link rel="stylesheet" href="page.css?8bbb3f40">
+<!-- This used to be the app itself, and some people have it on their home screen. For them it still is. -->
+<script>if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) location.replace('app/');</script>
 </head>
 <body>
-<noscript>Checkmate needs JavaScript to run.</noscript>
-<div id="root"></div>
-<script src="app/bundle-874a41edfd1a2a3ff23e3fa983072492.js" defer></script>
+
+<div class="cloth" id="app">
+  <img class="stander rook" src="img/rook.webp" alt="">
+  <img class="stander knight" src="img/knight.webp" alt="">
+  <div class="fit"><div class="phone">
+    <iframe id="phone" title="Checkmate, running" src="about:blank" loading="lazy"></iframe>
+    <span class="island"></span>
+  </div></div>
+  <div class="opener">
+    <img src="img/king.webp" alt="The king: an orange chess piece whose crown is a dinner fork">
+    <p class="big">Checkmate</p>
+    <p>Split the bill. Crown the king.</p>
+    <a class="button" href="app/?demo">Open the app</a>
+    <a class="quiet" href="#made">or see how it was made</a>
+  </div>
+</div>
+
+<main class="paper">
+  <header>
+    <h1>Checkmate</h1>
+    <p class="lead">Split the bill. Crown the king.</p>
+    <p>Somebody always pays for the whole table, and then spends a week chasing everyone for it. Checkmate settles it before the plates are cleared. Everyone at dinner is a chess piece, you hand out the dishes, and each person owes exactly what they ate, with a UPI code to pay it.</p>
+    <p class="wide">That is the real app beside this, with a few dinners already in it. Press anything, or take it for a walk:</p>
+    <ol class="tour" id="tour">
+      <li><button data-stop="seat"><img src="img/knight.webp" alt=""><span><b>Sit everyone down</b>One tap for the usual crowd</span></button></li>
+      <li><button data-stop="scan"><img src="img/camera.webp" alt=""><span><b>Scan a crumpled bill</b>It checks its own arithmetic</span></button></li>
+      <li><button data-stop="serve"><img src="img/pizza.webp" alt=""><span><b>Hand out the dishes</b>Tap people, or drag the plate to them</span></button></li>
+      <li><button data-stop="win"><img src="img/crown.webp" alt=""><span><b>Hold for checkmate</b>Press and hold. It cannot be undone</span></button></li>
+      <li><button data-stop="collect"><img src="img/coin.webp" alt=""><span><b>Collect the money</b>A code to scan for each person</span></button></li>
+    </ol>
+  </header>
+
+  <section id="made">
+    <h2>A tablecloth is a chessboard</h2>
+    <p>The first version worked, and it looked like every other dark app with one orange button. The idea that fixed it was sitting under the plates the whole time: a chequered tablecloth already is a chessboard.</p>
+    <p>Everything now follows from that. Pieces stand on cloth. Anything you read or press is paper. The colour comes from the people at the table, and a whole dinner happens in one place instead of six screens. When it ends, the cloth is pulled away and everyone but the king falls over.</p>
+    <figure class="swap">
+      <img src="img/new.webp" alt="The new home screen: chess pieces on a green tablecloth">
+      <img class="over" src="img/old.webp" alt="The old home screen: black, with cards and an orange button">
+      <input type="range" min="0" max="100" value="46" aria-label="Slide between the old design and the new one">
+      <span class="grip"></span>
+      <figcaption><span>Before</span><span>After, with the same dinners in it</span></figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Sixty-four dishes, one for every square</h2>
+    <p>If you serve a pizza, a pizza should turn up. So there are sixty-four models of what people order here, from a thali to filter coffee in its steel tumbler. The app picks one by weighing the words in the name: a Chicken Tikka Pizza has chicken in it, and tikka, and is a pizza.</p>
+    <p>Type anything off a menu. If there is no model for it, it comes under a cover, because a wrong dish is worse than a mystery.</p>
+    <div class="menu">
+      <label for="dish">The bill says</label>
+      <input id="dish" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40" value="Chicken Tikka Pizza">
+      <p id="arrives" aria-live="polite">You get a slice of pizza.</p>
+    </div>
+    <div class="board" id="board" role="img" aria-label="A chessboard with a different dish on each of its sixty-four squares"></div>
+  </section>
+
+  <section>
+    <h2>Reading a bill that has been in a pocket</h2>
+    <p>A phone is good at finding words on paper and has no idea what any of them cost. It reads down the names, and then down the prices, like two columns of a newspaper. The rest is worked out from where each word sits, and from arithmetic: whichever two numbers multiply to the third are the count and the rate.</p>
+    <div class="reader" id="reader">
+      <div class="photo"><img src="img/bill.webp" alt="A crumpled restaurant bill on a wooden table"><svg id="marks" aria-hidden="true"></svg></div>
+      <div class="say">
+        <div class="steps" role="tablist">
+          <button role="tab" data-step="0">Words</button><button role="tab" data-step="1">Rows</button><button role="tab" data-step="2">The bill</button>
+        </div>
+        <p id="step-says"></p>
+        <div id="step-shows"></div>
+      </div>
+    </div>
+    <p>It never pretends. If the dishes do not add up to the printed total, it says so before anybody pays. It was tested on 105 made-up bills it had never seen, in 35 styles, spoiled the way phones spoil them: tilted, curled, tiny, dim. Of the 210 pictures it read <!--RIGHT-->96%<!--/RIGHT--> perfectly, and owned up to every one of the rest.</p>
+    <blockquote>The best bug: “4 x 60.00” failed on photos and never in a test. The phone was sometimes reading the x as the Cyrillic letter х. Look as hard as you like. They are drawn exactly the same.</blockquote>
+  </section>
+
+  <section>
+    <h2>Nobody loses a paisa</h2>
+    <p>A hundred rupees between three people does not divide, and rounding it is how a rupee goes missing. Money here is only ever whole paise, and the leftover ones are handed out by a fixed rule, so two phones held side by side can never disagree.</p>
+    <div class="share">
+      <div class="set"><label for="amount">₹</label><input id="amount" inputmode="decimal" value="100" maxlength="8" aria-label="Amount in rupees"></div>
+      <span>between</span>
+      <div class="set"><button data-by="-1" aria-label="One fewer">−</button><output id="count">3</output><button data-by="1" aria-label="One more">+</button></div>
+      <div class="parts" id="parts"></div>
+    </div>
+    <p><!--CHECKS-->Over 800<!--/CHECKS--> checks run every time the code changes. One of them taps, edits and undoes at random six thousand times, trying to make money vanish.</p>
+  </section>
+
+  <section>
+    <h2>Carved, not drawn</h2>
+    <p>Nothing on the table was drawn by hand. Every piece is a few lines of code that describe a shape, lit once in Blender and photographed. The phone only shows the photograph, which is why a table for twelve costs it next to nothing. This is a whole doughnut, sprinkles aside:</p>
+    <div class="carve">
+      <pre><code><i># how far every point is from the dough</i>
+dough = sqrt((r - 1.0)**2 \
+           + (z - 0.6)**2) - 0.6
+
+<i># icing: fatter, down to the drips</i>
+drips = 0.60 \
+      + 0.12 * sin(5 * turn) \
+      + 0.07 * sin(8 * turn)
+icing = max(dough - 0.055, drips - z)</code></pre>
+      <img src="img/donut.webp" alt="A chocolate doughnut with sprinkles">
+    </div>
+    <div class="family">
+      <img src="img/rook.webp" alt="Rook"><img src="img/bishop.webp" alt="Bishop"><img class="tall" src="img/king.webp" alt="King, a fork"><img src="img/queen.webp" alt="Queen, a spoon"><img src="img/knight.webp" alt="Knight">
+    </div>
+    <p>The king is a fork, because the king is paying for dinner. Whoever paid last time quietly turns up as a spoon.</p>
+  </section>
+
+  <section>
+    <h2>What it cannot do yet</h2>
+    <ul>
+      <li>Scanning needs the iPhone app. Here, the iPhone’s reader found the words beforehand, and everything after that happens in your browser.</li>
+      <li>Very dark photos still beat it now and then. It says when they do.</li>
+      <li>There is no Android version yet, and no sharing a table between two phones.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p><b>Designed and built by Aaryan Mehta</b>, in Bengaluru.</p>
+    <p>React Native and Expo, TypeScript, Reanimated, Apple Vision and Blender. The type is Special Gothic. The restaurants are invented, and so are the dinners.</p>
+  </footer>
+</main>
+
+<script src="page.js?e873f0b7" defer></script>
 </body>
 </html>
